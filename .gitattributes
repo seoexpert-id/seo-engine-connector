@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+
+# Everything below stays out of the ZIP that WordPress installs, which is made with git archive.
+/.gitattributes export-ignore
+/.wordpress-org export-ignore
+/README.md export-ignore
+/SECURITY.md export-ignore
+/tests export-ignore

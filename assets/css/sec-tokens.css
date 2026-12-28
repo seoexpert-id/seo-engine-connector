@@ -1,0 +1,65 @@
+/**
+ * SEO Engine Connector admin design tokens.
+ *
+ * SEO Engine's palette: the brand yellow and ink, and the neutrals around them.
+ *
+ * The rule the palette exists to enforce: --sec-brand (#ffd957) is a
+ * background and decoration colour only, never text and never an icon. On
+ * white it measures about 1.4:1. Gold text and icons use --sec-brand-deep.
+ * On ink the same yellow measures about 10:1, which is why the header mark
+ * and the primary button's hover label may use it there.
+ *
+ * Custom properties rather than build-time variables, so a site owner can
+ * re-theme the screen to match their own admin.
+ *
+ * @package SEO Engine Connector
+ * @since   0.22.0
+ */
+
+:root {
+	/* Brand ------------------------------------------------------------- */
+	--sec-brand: #ffd957;
+	--sec-brand-strong: #f7c531;
+	--sec-brand-deep: #a97c07; /* Icon / emphasis gold, legible on white. */
+	--sec-brand-soft: #fff8e2;
+	--sec-brand-tint: #fffcf0;
+	--sec-brand-ring: rgba(247, 197, 49, 0.40);
+
+	/* Ink and neutrals -------------------------------------------------- */
+	--sec-ink: #262e33;
+	--sec-ink-hover: #364149;
+	--sec-text: #262e33;
+	--sec-muted: #6b7280;
+	--sec-faint: #9ca3af;
+	--sec-line: #e7e4dc;
+	--sec-line-strong: #d5d1c6;
+	--sec-surface: #ffffff;
+	--sec-canvas: #faf8f4;
+	--sec-canvas-soft: #f4f1ea;
+
+	/* Status ------------------------------------------------------------ */
+	--sec-success: #2f9e79;
+	--sec-success-soft: #e8f6f1;
+	--sec-success-line: #bfe5d8;
+	--sec-danger: #d9482c;
+	--sec-danger-soft: #fdeee9;
+	--sec-danger-line: #f6c9bd;
+	--sec-warning: #c47f04;
+	--sec-warning-soft: #fdf4e3;
+	--sec-warning-line: #f3ddab;
+	--sec-info: #2f6fed;
+	--sec-info-soft: #eef3fe;
+	--sec-info-line: #cbdcfb;
+
+	/* Composites -------------------------------------------------------- */
+	--sec-gradient-brand: linear-gradient(135deg, #ffd957 0%, #f7bd2e 100%);
+	--sec-gradient-ink: linear-gradient(135deg, #313b41 0%, #1c2327 100%);
+
+	--sec-shadow-sm: 0 1px 3px rgba(38, 46, 51, 0.08);
+	--sec-shadow-md: 0 4px 16px rgba(38, 46, 51, 0.09);
+	--sec-shadow-lg: 0 12px 30px rgba(169, 124, 7, 0.20);
+	--sec-shadow-ink: 0 4px 14px rgba(38, 46, 51, 0.24);
+
+	--sec-radius: 12px;
+	--sec-radius-sm: 8px;
+}

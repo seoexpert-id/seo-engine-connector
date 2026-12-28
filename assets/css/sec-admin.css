@@ -1,0 +1,940 @@
+/**
+ * SEO Engine Connector admin components.
+ *
+ * The settings screen on the --sec-* tokens: settings header, icon tabs, canvas
+ * content region, card grid, fields, buttons, pills, notices and the tick list.
+ * The active tab's underline and the primary button's hover label are the brand
+ * yellow.
+ *
+ * The section at the end is the connector's own: the copy field for a new
+ * token, key-value rows, the change log table, the discovery figures and the
+ * box in the post editor.
+ *
+ * Logical properties are used where direction matters, so RTL needs no
+ * generated twin.
+ *
+ * @package SEO Engine Connector
+ * @since   0.22.0
+ */
+
+/* ============================================================================
+   Settings page
+   ========================================================================= */
+
+.sec-settings-wrap {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	margin: 20px 20px 0 0;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.sec-settings-header {
+	background: var(--sec-gradient-brand);
+	border-radius: var(--sec-radius);
+	box-shadow: var(--sec-shadow-lg);
+	margin-block-end: 30px;
+	padding: 30px 40px;
+}
+
+.sec-settings-header-content {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.sec-settings-header-left {
+	align-items: center;
+	display: flex;
+	gap: 20px;
+}
+
+/* The header sits on the brand yellow, so everything on it is ink. The plate
+   is ink and carries the mark in yellow (about 10:1 on ink). */
+.sec-settings-icon {
+	align-items: center;
+	background: var(--sec-ink);
+	border-radius: var(--sec-radius);
+	box-shadow: var(--sec-shadow-ink);
+	display: flex;
+	flex-shrink: 0;
+	height: 60px;
+	justify-content: center;
+	width: 60px;
+}
+
+/* The mark's colours are baked into the SVG, not inherited. */
+.sec-settings-icon .sec-brand-mark {
+	height: 44px;
+	width: 44px;
+}
+
+.sec-settings-header h1 {
+	color: var(--sec-ink);
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	margin: 0;
+	padding: 0;
+}
+
+.sec-settings-subtitle {
+	color: rgba(38, 46, 51, 0.8);
+	font-size: 14px;
+	margin: 5px 0 0;
+}
+
+.sec-version-badge {
+	background: var(--sec-ink);
+	border-radius: 20px;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 6px 16px;
+}
+
+/* Tabs -------------------------------------------------------------------- */
+
+.sec-tabs {
+	border-block-end: 2px solid var(--sec-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-end: 30px;
+}
+
+.sec-tabs__tab {
+	align-items: center;
+	background: transparent;
+	border: none;
+	border-block-end: 3px solid transparent;
+	color: var(--sec-muted);
+	cursor: pointer;
+	display: flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 8px;
+	inset-block-end: -2px;
+	padding: 14px 24px;
+	position: relative;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.sec-tabs__tab .dashicons {
+	font-size: 18px;
+	height: 18px;
+	width: 18px;
+}
+
+.sec-tabs__tab:hover {
+	background: var(--sec-brand-tint);
+	color: var(--sec-text);
+}
+
+.sec-tabs__tab:focus,
+.sec-tabs__tab:focus-visible {
+	border-radius: var(--sec-radius-sm) var(--sec-radius-sm) 0 0;
+	box-shadow: none;
+	outline: 2px solid var(--sec-brand-strong);
+	outline-offset: -2px;
+}
+
+.sec-tabs__tab--active {
+	background: var(--sec-brand-soft);
+	border-block-end-color: var(--sec-brand-strong);
+	color: var(--sec-ink);
+	font-weight: 600;
+}
+
+.sec-tabs__tab--active .dashicons {
+	color: var(--sec-brand-deep);
+}
+
+.sec-tabs__count {
+	background: var(--sec-canvas-soft);
+	border-radius: 999px;
+	color: var(--sec-muted);
+	font-size: 11px;
+	font-weight: 600;
+	padding: 1px 8px;
+}
+
+/* Content region ---------------------------------------------------------- */
+
+.sec-settings-content {
+	background: var(--sec-canvas);
+	border-radius: var(--sec-radius);
+	padding: 30px;
+}
+
+.sec-settings-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+	margin-block-end: 24px;
+}
+
+.sec-settings-grid > .sec-settings-card {
+	margin-block-end: 0;
+}
+
+.sec-card--wide {
+	grid-column: 1 / -1;
+}
+
+/* Fixed two-up layout: pairs, never three across with an empty column. */
+.sec-settings-grid--2col {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+	.sec-settings-grid--2col {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 782px) {
+	.sec-settings-header {
+		padding: 24px;
+	}
+
+	.sec-settings-content {
+		padding: 16px;
+	}
+
+	.sec-settings-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sec-tabs__tab {
+		padding: 12px 14px;
+	}
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+.sec-settings-card {
+	background: var(--sec-surface);
+	border-radius: var(--sec-radius);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+	margin-block-end: 24px;
+	overflow: hidden;
+}
+
+.sec-card-header {
+	align-items: center;
+	background: linear-gradient(135deg, var(--sec-canvas) 0%, var(--sec-surface) 100%);
+	border-block-end: 1px solid var(--sec-line);
+	display: flex;
+	gap: 12px;
+	padding: 20px 24px;
+}
+
+.sec-card-header .dashicons {
+	color: var(--sec-brand-deep);
+	font-size: 24px;
+	height: 24px;
+	width: 24px;
+}
+
+.sec-card-header h2 {
+	color: var(--sec-text);
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0;
+	padding: 0;
+}
+
+.sec-card-header .sec-pill {
+	margin-inline-start: auto;
+}
+
+.sec-card-body {
+	padding: 24px;
+}
+
+.sec-card-description {
+	color: var(--sec-muted);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 20px;
+}
+
+.sec-card-actions {
+	align-items: center;
+	border-block-start: 1px solid var(--sec-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-block-start: 24px;
+	padding-block-start: 20px;
+}
+
+.sec-card-actions form {
+	display: inline-flex;
+	margin: 0;
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+.sec-field {
+	margin-block-end: 24px;
+}
+
+.sec-field:last-child {
+	margin-block-end: 0;
+}
+
+.sec-field__label {
+	color: var(--sec-text);
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	margin-block-end: 8px;
+}
+
+.sec-field__input,
+.sec-field select {
+	background: var(--sec-surface);
+	border: 2px solid var(--sec-line);
+	border-radius: 8px;
+	box-shadow: none;
+	color: var(--sec-text);
+	font-size: 14px;
+	line-height: 1.5;
+	max-width: 100%;
+	padding: 10px 14px;
+	transition: all 0.3s ease;
+	width: 100%;
+}
+
+.sec-field select {
+	max-width: 320px;
+}
+
+.sec-field__input:focus,
+.sec-field select:focus {
+	border-color: var(--sec-brand-deep);
+	box-shadow: 0 0 0 3px var(--sec-brand-ring);
+	outline: none;
+}
+
+.sec-field__input--key {
+	font-family: Consolas, Monaco, monospace;
+	letter-spacing: 0.04em;
+}
+
+.sec-field__help {
+	color: var(--sec-muted);
+	font-size: 13px;
+	margin: 8px 0 0;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+/*
+ * Selectors are qualified with .wp-core-ui and .button so they outrank the
+ * per-user admin colour scheme, which styles .wp-core-ui .button-primary and
+ * would otherwise repaint these in whatever accent the user picked.
+ */
+.sec-button-primary,
+.wp-core-ui .button.sec-button-primary,
+.wp-core-ui input[type="submit"].sec-button-primary {
+	align-items: center;
+	background: var(--sec-gradient-ink);
+	border: none;
+	border-radius: 8px;
+	box-shadow: var(--sec-shadow-ink);
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	height: auto;
+	line-height: 1.4;
+	padding: 12px 32px;
+	text-decoration: none;
+	text-shadow: none;
+	transition: all 0.3s ease;
+}
+
+a.sec-button-primary:visited {
+	color: #fff;
+}
+
+a.sec-button-secondary:visited {
+	color: var(--sec-text);
+}
+
+.sec-button-primary:hover,
+.sec-button-primary:focus,
+.wp-core-ui .button.sec-button-primary:hover,
+.wp-core-ui .button.sec-button-primary:focus,
+.wp-core-ui input[type="submit"].sec-button-primary:hover,
+.wp-core-ui input[type="submit"].sec-button-primary:focus {
+	background: var(--sec-ink-hover);
+	border: none;
+	box-shadow: var(--sec-shadow-ink);
+	color: var(--sec-brand);
+	outline: none;
+	transform: translateY(-2px);
+}
+
+.sec-button-primary:focus-visible,
+.wp-core-ui .button.sec-button-primary:focus-visible,
+.wp-core-ui input[type="submit"].sec-button-primary:focus-visible {
+	outline: 2px solid var(--sec-brand-strong);
+	outline-offset: 2px;
+}
+
+.sec-button-primary:active,
+.wp-core-ui .button.sec-button-primary:active {
+	transform: translateY(0);
+}
+
+.sec-button-secondary,
+.wp-core-ui .button.sec-button-secondary,
+.wp-core-ui input[type="submit"].sec-button-secondary,
+.wp-core-ui input[type="button"].sec-button-secondary {
+	align-items: center;
+	background: var(--sec-surface);
+	border: 2px solid var(--sec-line);
+	border-radius: 8px;
+	box-sizing: border-box;
+	color: var(--sec-text);
+	cursor: pointer;
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 8px;
+	height: auto;
+	line-height: 1.4;
+	padding: 10px 20px;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.sec-button-secondary:hover,
+.sec-button-secondary:focus,
+.wp-core-ui .button.sec-button-secondary:hover,
+.wp-core-ui .button.sec-button-secondary:focus,
+.wp-core-ui input[type="submit"].sec-button-secondary:hover,
+.wp-core-ui input[type="submit"].sec-button-secondary:focus,
+.wp-core-ui input[type="button"].sec-button-secondary:hover,
+.wp-core-ui input[type="button"].sec-button-secondary:focus {
+	background: var(--sec-brand-soft);
+	border-color: var(--sec-brand-strong);
+	color: var(--sec-ink);
+}
+
+.sec-button-secondary:focus-visible,
+.wp-core-ui .button.sec-button-secondary:focus-visible {
+	outline: 2px solid var(--sec-brand-strong);
+	outline-offset: 2px;
+}
+
+/* Revoking the token is the one destructive action on the screen. */
+.wp-core-ui input[type="submit"].sec-button-danger,
+.wp-core-ui .button.sec-button-danger {
+	color: var(--sec-danger);
+}
+
+.wp-core-ui input[type="submit"].sec-button-danger:hover,
+.wp-core-ui input[type="submit"].sec-button-danger:focus,
+.wp-core-ui .button.sec-button-danger:hover,
+.wp-core-ui .button.sec-button-danger:focus {
+	background: var(--sec-danger-soft);
+	border-color: var(--sec-danger-line);
+	color: var(--sec-danger);
+}
+
+/*
+ * WordPress 7.1 gives a dashicon inside any .button a 1.9 line-height (sized for its 20px icons),
+ * which drops a 16px icon below the label; these buttons centre with flex instead.
+ */
+.sec-button-primary .dashicons,
+.sec-button-secondary .dashicons,
+.wp-core-ui .button.sec-button-primary .dashicons,
+.wp-core-ui .button.sec-button-secondary .dashicons {
+	font-size: 16px;
+	height: 16px;
+	line-height: 1;
+	width: 16px;
+}
+
+/* WordPress's own SVG icons (the set its newer admin screens use), in the label's colour. */
+.sec-icon {
+	display: block;
+	fill: currentColor;
+	flex-shrink: 0;
+}
+
+/* Pills ------------------------------------------------------------------- */
+
+.sec-pill {
+	align-items: center;
+	background: var(--sec-canvas-soft);
+	border-radius: 999px;
+	color: var(--sec-muted);
+	display: inline-flex;
+	font-size: 11px;
+	font-weight: 600;
+	gap: 4px;
+	letter-spacing: 0.04em;
+	padding: 2px 10px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.sec-pill--on {
+	background: var(--sec-success-soft);
+	color: var(--sec-success);
+}
+
+.sec-pill--warn {
+	background: var(--sec-warning-soft);
+	color: var(--sec-warning);
+}
+
+.sec-pill--off {
+	background: var(--sec-danger-soft);
+	color: var(--sec-danger);
+}
+
+.sec-pill--brand {
+	background: var(--sec-brand-soft);
+	color: var(--sec-brand-deep);
+}
+
+/* Notices ----------------------------------------------------------------- */
+
+.sec-notice-info,
+.sec-notice-success,
+.sec-notice-warning,
+.sec-notice-error {
+	border-radius: 8px;
+	display: flex;
+	font-size: 14px;
+	gap: 12px;
+	line-height: 1.5;
+	margin-block-end: 24px;
+	padding: 16px;
+}
+
+.sec-notice-info p,
+.sec-notice-success p,
+.sec-notice-warning p,
+.sec-notice-error p {
+	font-size: 14px;
+	margin: 0;
+}
+
+.sec-notice-info > div,
+.sec-notice-success > div,
+.sec-notice-warning > div,
+.sec-notice-error > div {
+	display: grid;
+	flex: 1;
+	gap: 10px;
+	min-width: 0;
+}
+
+/* Informational notes use the brand tint, so they sit with the brand. */
+.sec-notice-info {
+	background: var(--sec-brand-tint);
+	border: 1px solid var(--sec-brand-soft);
+	border-inline-start: 4px solid var(--sec-brand-strong);
+	color: var(--sec-text);
+}
+
+.sec-notice-info .dashicons {
+	color: var(--sec-brand-deep);
+}
+
+.sec-notice-success {
+	background: var(--sec-success-soft);
+	border: 1px solid var(--sec-success-line);
+	color: var(--sec-text);
+}
+
+.sec-notice-success > .dashicons {
+	color: var(--sec-success);
+}
+
+.sec-notice-warning {
+	background: var(--sec-warning-soft);
+	border: 1px solid var(--sec-warning-line);
+	color: var(--sec-text);
+}
+
+.sec-notice-warning > .dashicons {
+	color: var(--sec-warning);
+}
+
+.sec-notice-error {
+	background: var(--sec-danger-soft);
+	border: 1px solid var(--sec-danger-line);
+	color: var(--sec-text);
+}
+
+.sec-notice-error > .dashicons {
+	color: var(--sec-danger);
+}
+
+/* Tick list --------------------------------------------------------------- */
+
+.sec-check {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.sec-check li {
+	font-size: 14px;
+	line-height: 1.6;
+	margin-block-end: 10px;
+	padding-inline-start: 28px;
+	position: relative;
+}
+
+.sec-check li:last-child {
+	margin-block-end: 0;
+}
+
+.sec-check .dashicons {
+	color: var(--sec-success);
+	font-size: 18px;
+	height: 18px;
+	inset-block-start: 2px;
+	inset-inline-start: 0;
+	position: absolute;
+	width: 18px;
+}
+
+.sec-check .dashicons-minus {
+	color: var(--sec-faint);
+}
+
+/* ============================================================================
+   The connector's own pieces
+   ========================================================================= */
+
+/* Key-value rows: what is set up, at a glance. */
+.sec-kv {
+	display: grid;
+	gap: 0;
+	margin: 0;
+}
+
+.sec-kv__row {
+	align-items: baseline;
+	border-block-end: 1px solid var(--sec-line);
+	display: grid;
+	gap: 4px 16px;
+	grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+	padding-block: 12px;
+}
+
+.sec-kv__row:first-child {
+	padding-block-start: 0;
+}
+
+.sec-kv__row:last-child {
+	border-block-end: 0;
+	padding-block-end: 0;
+}
+
+.sec-kv dt {
+	color: var(--sec-muted);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.sec-kv dd {
+	color: var(--sec-text);
+	font-size: 14px;
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sec-settings-wrap code,
+.sec-code {
+	background: var(--sec-canvas-soft);
+	border-radius: 6px;
+	color: var(--sec-text);
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+	padding: 2px 6px;
+}
+
+.sec-muted {
+	color: var(--sec-muted);
+}
+
+@media (max-width: 600px) {
+	.sec-kv__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The new token: shown once, with a copy button. */
+.sec-copy {
+	display: flex;
+	gap: 8px;
+}
+
+.sec-copy .sec-field__input {
+	background: var(--sec-surface);
+	min-width: 0;
+}
+
+.sec-copy__done {
+	color: var(--sec-success);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Discovery figures. */
+.sec-stats {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	margin-block-end: 20px;
+}
+
+.sec-stat {
+	background: var(--sec-canvas);
+	border: 1px solid var(--sec-line);
+	border-radius: var(--sec-radius-sm);
+	padding: 14px 16px;
+}
+
+.sec-stat__value {
+	color: var(--sec-ink);
+	display: block;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.sec-stat__value--text {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sec-stat__label {
+	color: var(--sec-muted);
+	display: block;
+	font-size: 12px;
+	margin-block-start: 4px;
+}
+
+.sec-json summary {
+	color: var(--sec-ink);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.sec-json summary:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid var(--sec-brand-strong);
+	outline-offset: 2px;
+}
+
+.sec-json pre {
+	background: var(--sec-ink);
+	border-radius: var(--sec-radius-sm);
+	color: #e7e4dc;
+	font-size: 12px;
+	line-height: 1.6;
+	margin: 14px 0 0;
+	max-height: 480px;
+	overflow: auto;
+	padding: 16px;
+}
+
+/* The change log. */
+.sec-table-wrap {
+	overflow-x: auto;
+}
+
+.sec-table {
+	border-collapse: collapse;
+	font-size: 13px;
+	width: 100%;
+}
+
+.sec-table th {
+	background: var(--sec-canvas);
+	border-block-end: 1px solid var(--sec-line);
+	color: var(--sec-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	padding: 10px 12px;
+	text-align: start;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.sec-table td {
+	border-block-end: 1px solid var(--sec-line);
+	color: var(--sec-text);
+	padding: 12px;
+	vertical-align: top;
+}
+
+.sec-table tr:last-child td {
+	border-block-end: 0;
+}
+
+.sec-table tbody tr:hover td {
+	background: var(--sec-brand-tint);
+}
+
+.sec-table__when {
+	color: var(--sec-muted);
+	white-space: nowrap;
+}
+
+.sec-table a {
+	color: var(--sec-ink);
+	font-weight: 600;
+	text-decoration-color: var(--sec-brand-strong);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+.sec-table a:hover,
+.sec-table a:focus {
+	color: var(--sec-brand-deep);
+}
+
+.sec-empty {
+	align-items: center;
+	color: var(--sec-muted);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 24px 0 8px;
+	text-align: center;
+}
+
+.sec-empty .dashicons {
+	color: var(--sec-faint);
+	font-size: 32px;
+	height: 32px;
+	width: 32px;
+}
+
+/* Footer links under the content. */
+.sec-settings-foot {
+	align-items: center;
+	color: var(--sec-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	gap: 6px 18px;
+	padding: 18px 4px 0;
+}
+
+.sec-settings-foot a {
+	align-items: center;
+	color: var(--sec-ink);
+	display: inline-flex;
+	gap: 4px;
+	text-decoration: none;
+}
+
+.sec-settings-foot a:hover,
+.sec-settings-foot a:focus {
+	color: var(--sec-brand-deep);
+}
+
+.sec-settings-foot .dashicons {
+	font-size: 16px;
+	height: 16px;
+	width: 16px;
+}
+
+/* ============================================================================
+   The box in the post editor
+   ========================================================================= */
+
+.sec-box p {
+	font-size: 13px;
+	margin: 0 0 10px;
+}
+
+.sec-box__head {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin-block-end: 10px;
+}
+
+.sec-box__count {
+	align-items: center;
+	background: var(--sec-ink);
+	border-radius: 999px;
+	color: var(--sec-brand);
+	display: inline-flex;
+	font-size: 12px;
+	font-weight: 700;
+	height: 22px;
+	justify-content: center;
+	min-width: 22px;
+	padding: 0 6px;
+}
+
+.sec-box__count--zero {
+	background: var(--sec-success-soft);
+	color: var(--sec-success);
+}
+
+.sec-box__list {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+	margin: 0 0 10px;
+	padding: 0;
+}
+
+.sec-box__item {
+	background: var(--sec-canvas);
+	border: 1px solid var(--sec-line);
+	border-inline-start: 3px solid var(--sec-brand-strong);
+	border-radius: 6px;
+	margin: 0;
+	padding: 8px 10px;
+}
+
+.sec-box__item a,
+.sec-box__item strong {
+	color: var(--sec-ink);
+	font-weight: 600;
+}
+
+.sec-box__preview {
+	color: var(--sec-muted);
+	font-size: 12px;
+	margin-block-start: 2px;
+	overflow-wrap: anywhere;
+}
+
+.sec-box__note {
+	border-block-start: 1px solid var(--sec-line);
+	color: var(--sec-muted);
+	font-size: 12px;
+	padding-block-start: 8px;
+}
