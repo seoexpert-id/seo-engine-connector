@@ -889,6 +889,37 @@ $tests['0.12 images: under the H3 or H4 its anchor names, in a classic body and 
     sec_pin_clean();
 };
 
+// ---------------------------------------------------------------- 0.27.0: an image after the section's first paragraph
+$tests['0.27 images: after the first paragraph under the heading, when asked'] = static function (): void {
+    sec_pin_clean();
+    $content = "<p>Intro.</p>\n<h2>Where to Buy</h2>\n<p>Three <em>good</em> places.</p>\n<p>More.</p>\n<h3>At Narita Airport</h3>\n<ul>\n<li>Arrivals hall.</li>\n</ul>\n<p>Late.</p>";
+    [$status, $data] = sec_create(['title' => 'SEC test: image after a paragraph', 'content' => $content, 'images' => [
+        ['url' => 'https://sec-test.invalid/narita.jpg', 'filename' => 'Narita Arrivals.jpg', 'alt' => 'Second', 'place' => 'section', 'anchor' => 'Where to Buy', 'position' => 'paragraph'],
+        ['url' => 'https://sec-test.invalid/terminal.jpg', 'filename' => 'Terminal 2.jpg', 'alt' => 'First', 'place' => 'section', 'anchor' => 'Where to Buy'],
+        ['url' => 'https://sec-test.invalid/picked.jpg', 'filename' => 'Lumpia Platter.jpg', 'alt' => 'Third', 'place' => 'section', 'anchor' => 'At Narita Airport', 'position' => 'paragraph'],
+    ]]);
+    $body = (string) get_post_field('post_content', (int) ($data['id'] ?? 0));
+    check('the send answers 201', $status === 201, "got {$status}: " . wp_json_encode($data['message'] ?? null));
+    check('it sits between the first paragraph and the second', (bool) preg_match('#Three <em>good</em> places\.</p>\s*<a href="[^"]+"><img [^>]*alt="Second"[^>]*/></a>\s*<p>More\.#', $body), $body);
+    check('one without a position stays right after the heading', (bool) preg_match('#Where to Buy</h2>\s*<a href="[^"]+"><img [^>]*alt="First"[^>]*/></a>\s*<p>Three #', $body), $body);
+    check('a section that opens with a list gets it after the heading, never inside the list', (bool) preg_match('#At Narita Airport</h3>\s*<a href="[^"]+"><img [^>]*alt="Third"[^>]*/></a>\s*<ul>#', $body), $body);
+
+    $att   = (int) (sec_pin_attachments()[0] ?? 0);
+    $place = static fn(string $c): string => (string) preg_replace('#\s*(?:<!-- wp:image .*?<!-- /wp:image -->|<a href="[^"]*"><img [^>]*/></a>)\s*#s', '{IMG}',
+                                                                  Media::place($c, [[$att, ['anchor' => 'Here', 'position' => 'paragraph']]]));
+    check('text the classic editor stored without tags ends at the blank line', $place("<h2>Here</h2>\nOne <strong>line</strong>\nand [note] its second.\n\nNext.") === "<h2>Here</h2>\nOne <strong>line</strong>\nand [note] its second.{IMG}Next.",
+          $place("<h2>Here</h2>\nOne <strong>line</strong>\nand [note] its second.\n\nNext."));
+    check('or at the block that follows it', $place("<h2>Here</h2>\nOne line.\n<ul><li>a</li></ul>") === "<h2>Here</h2>\nOne line.{IMG}<ul><li>a</li></ul>", $place("<h2>Here</h2>\nOne line.\n<ul><li>a</li></ul>"));
+    foreach (["<h2>Here</h2>\n<h3>Next</h3>\n<p>x</p>", "<h2>Here</h2>\n[table id=1 /]\n\nText.", "<h2>Here</h2>\n<p>never closed\n<h3>Next</h3>\n<p>x</p>", '<h2>Here</h2>'] as $c) {
+        check('no opening paragraph: right after the heading', str_starts_with($place($c), '<h2>Here</h2>{IMG}') && str_replace('{IMG}', '', $place($c)) === str_replace("</h2>\n", '</h2>', $c), $place($c));
+    }
+    $blocks = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Here</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"align\":\"left\"} -->\n<p class=\"has-text-align-left\">One.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Two.</p>\n<!-- /wp:paragraph -->";
+    check('in a block body it follows the whole paragraph block', str_contains($place($blocks), "One.</p>\n<!-- /wp:paragraph -->{IMG}<!-- wp:paragraph -->\n<p>Two."), $place($blocks));
+    $long = '<h2>Here</h2><p>' . str_repeat('word <b>and</b> word ', 40000) . '</p><p>Next.</p>';
+    check('a very long paragraph is kept whole', str_replace('{IMG}', '', $place($long)) === $long && str_contains($place($long), '</p>{IMG}<p>Next.'));
+    sec_pin_clean();
+};
+
 // ---------------------------------------------------------------- an unpicked featured candidate kept for the library
 // The app sends it with place "library" and no anchor. Since 0.12.0 the connector uploads such an image and places it
 // nowhere; before, it put any non-featured image after the H2 its anchor names, and no H2 reads as an empty anchor.

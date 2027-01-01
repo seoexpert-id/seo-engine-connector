@@ -3,7 +3,7 @@ Tags: seo, structured data, custom fields, search console
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.26.0
+Stable tag: 0.27.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ Updates come from the plugin's public repository, https://github.com/seoexpert-i
 3. Paste the token into SEO Engine when adding the site.
 
 == Changelog ==
+
+= 0.27.0 =
+* A picture from SEO Engine can now go after the first paragraph of its section instead of right under the heading, when the draft or change asks for it. Pictures without that setting go where they always did.
 
 = 0.26.0 =
 * Updates now come straight from the plugin's public repository on GitHub, https://github.com/seoexpert-id/seo-engine-connector, where anyone can read the code and compare it with the ZIP a site installs. Before, SEO Engine's own server handed them out. The settings screen links to the code.

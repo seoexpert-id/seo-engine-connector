@@ -16,7 +16,8 @@ if (!defined('ABSPATH')) {
  * Each image is { url, filename, alt, caption, place, anchor }, or { id, alt, caption, place, anchor } for one
  * already in the Media Library (0.11.0), which is used as it is: never downloaded, and its own alt text and
  * caption left alone, the given ones going only into this post's markup. Place "featured" becomes the post thumbnail,
- * place "section" goes straight after the heading whose text is anchor (an H2; an H3 or H4 too since 0.12.0), and
+ * place "section" goes straight after the heading whose text is anchor (an H2; an H3 or H4 too since 0.12.0), or with
+ * position "paragraph" (0.27.0) after the paragraph that opens that section, and
  * place "library" (0.12.0) is uploaded and placed nowhere. Only hosts on the allowlist are fetched
  * (filter sec_image_hosts, empty by default since 0.20.0: with no host, no outside image is downloaded). Since 0.23.0
  * the SEO Engine this site belongs to is trusted for its own generated images (/media/gen/ on Editor::app()) with no
@@ -282,10 +283,14 @@ final class Media
         return $out;
     }
 
+    /** What ends a paragraph the classic editor stored without tags: a block's tag or a comment. */
+    private const BLOCK = '/?(?:h[1-6]|p|ul|ol|li|dl|table|blockquote|pre|figure|div|hr|section|article|aside|details|iframe|form|script|style)\b|!--';
+
     /**
      * Put each section image straight after its heading, the first H2, H3 or H4 that reads as its anchor, in the
-     * order given. A body in blocks gets a core/image block; a classic body gets the markup the classic editor
-     * writes, [caption] when there is one.
+     * order given; one with position "paragraph" goes after the paragraph the section opens with, or after the
+     * heading when it opens with anything else. A body in blocks gets a core/image block; a classic body gets the
+     * markup the classic editor writes, [caption] when there is one.
      *
      * @param array<int,array{0:int,1:array}> $placed attachment id and the image it came from
      */
@@ -294,21 +299,26 @@ final class Media
         $blocks = has_blocks($content);
         $by     = [];
         foreach ($placed as [$id, $img]) {
-            $by[self::norm((string) ($img['anchor'] ?? ''))][] = self::markup($id, $img, $blocks);
+            $by[self::norm((string) ($img['anchor'] ?? ''))][($img['position'] ?? '') === 'paragraph'][] = self::markup($id, $img, $blocks);
         }
         $done = [];
-        return (string) preg_replace_callback(
-            '#(<(h[2-4])\b[^>]*>(.*?)</\2>)(\s*<!-- /wp:heading -->)?#is',
+        // the paragraph right under a heading, in <p> with its block comments, or bare up to a blank line or a block;
+        // possessive, so a very long one cannot run into PCRE's limits
+        $tagged = '\s*+(?:<!-- wp:paragraph\b[^>]*-->\s*+)?<p\b[^>]*+>(?:[^<]++|<(?!' . self::BLOCK . '))*+</p>(?:\s*+<!-- /wp:paragraph -->)?';
+        $bare   = '\s*+(?!\[|<(?:' . self::BLOCK . '))(?:[^<\n]++|<(?!' . self::BLOCK . ')|\n(?!\s*?\n))++';
+        return preg_replace_callback(
+            '#(<(h[2-4])\b[^>]*>(.*?)</\2>)(\s*<!-- /wp:heading -->)?(' . $tagged . '|' . $bare . ')?#is',
             static function (array $m) use ($by, &$done): string {
                 $key = self::norm($m[3]);
                 if (!isset($by[$key]) || isset($done[$key])) {
                     return $m[0];
                 }
                 $done[$key] = true;   // a heading repeated further down keeps its place
-                return $m[0] . implode('', $by[$key]);
+                $open = $m[5] ?? '';
+                return substr($m[0], 0, strlen($m[0]) - strlen($open)) . implode('', $by[$key][false] ?? []) . $open . implode('', $by[$key][true] ?? []);
             },
             $content
-        );
+        ) ?? $content;
     }
 
     /**
